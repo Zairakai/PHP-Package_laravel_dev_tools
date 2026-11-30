@@ -48,13 +48,13 @@
     "composer/semver": "^3.6.0",
     "driftingly/rector-laravel": "^2.7.1",
     "larastan/larastan": "^3.15.0",
-    "nikic/php-parser": "^5.9",
+    "nikic/php-parser": "^5.10",
     "phpmetrics/phpmetrics": "^2.11",
     "stanislas-poisson/php-dev-tools": "^2.0"
   },
   "require-dev": {
-    "composer/composer": "^2.11.2",
-    "ergebnis/composer-normalize": "^2.58",
+    "composer/composer": "^2.11.3",
+    "ergebnis/composer-normalize": "^2.59",
     "illuminate/console": "^12.0 || ^13.0",
     "illuminate/database": "^12.0 || ^13.0",
     "illuminate/filesystem": "^12.0 || ^13.0",
