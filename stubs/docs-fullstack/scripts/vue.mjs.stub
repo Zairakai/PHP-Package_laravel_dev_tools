@@ -1,0 +1,136 @@
+// The reference of the Vue components of a project, read from resources/ by vue-docgen-api: one page for each component
+// (its props, events and slots) and an overview. The comments of the component are the documentation, so it cannot drift.
+import { existsSync, readdirSync, statSync } from 'node:fs'
+import { basename, join, relative } from 'node:path'
+import { parse } from 'vue-docgen-api'
+
+// In plain text a page would read < and { as markup.
+const cell = (text) =>
+  String(text ?? '')
+    .replace(/\|/g, '\\|')
+    .replace(/\n/g, ' ')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/\{/g, '&#123;')
+    .replace(/\}/g, '&#125;')
+const code = (text) =>
+  String(text ?? '')
+    .replace(/\|/g, '\\|')
+    .replace(/\n/g, ' ')
+
+const walk = (dir) =>
+  readdirSync(dir).flatMap((name) => {
+    const path = join(dir, name)
+    if (name === 'node_modules') return []
+
+    return statSync(path).isDirectory()
+      ? walk(path)
+      : path.endsWith('.vue')
+        ? [path]
+        : []
+  })
+
+export async function vuePages({ root, banner = '' }) {
+  const resources = join(root, 'resources')
+  const pages = new Map()
+  const files = existsSync(resources) ? walk(resources).sort() : []
+
+  if (!files.length) return pages
+
+  const items = []
+  const used = new Set()
+
+  for (const file of files) {
+    let doc
+    try {
+      doc = await parse(file)
+    } catch {
+      continue
+    }
+
+    const name = doc.displayName || basename(file, '.vue')
+    let slug = name.toLowerCase()
+    if (used.has(slug)) slug = `${slug}-${items.length}`
+    used.add(slug)
+
+    const source = relative(root, file)
+    const summary =
+      String(doc.description ?? '')
+        .split('\n')[0]
+        .trim() || `A Vue component of the project.`
+    const lines = [
+      '---',
+      `title: ${name}`,
+      `description: ${JSON.stringify(summary.slice(0, 200))}`,
+      ...(banner ? [banner.trimEnd()] : []),
+      '---',
+      '',
+      cell(doc.description || summary),
+      '',
+      `Source: \`${source}\``,
+      '',
+    ]
+
+    if (doc.props?.length) {
+      lines.push(
+        '## Props',
+        '',
+        '| Name | Type | Default | Description |',
+        '| :--- | :--- | :--- | :--- |',
+      )
+      for (const prop of doc.props) {
+        const def = prop.defaultValue
+          ? `\`${code(prop.defaultValue.value)}\``
+          : prop.required
+            ? 'required'
+            : ''
+        lines.push(
+          `| \`${prop.name}\` | \`${code(prop.type?.name ?? '')}\` | ${def} | ${cell(prop.description)} |`,
+        )
+      }
+      lines.push('')
+    }
+    if (doc.events?.length) {
+      lines.push('## Events', '', '| Name | Description |', '| :--- | :--- |')
+      doc.events.forEach((event) =>
+        lines.push(`| \`${event.name}\` | ${cell(event.description)} |`),
+      )
+      lines.push('')
+    }
+    if (doc.slots?.length) {
+      lines.push('## Slots', '', '| Name | Description |', '| :--- | :--- |')
+      doc.slots.forEach((slot) =>
+        lines.push(`| \`${code(slot.name)}\` | ${cell(slot.description)} |`),
+      )
+      lines.push('')
+    }
+
+    pages.set(`components/${slug}.md`, lines.join('\n'))
+    items.push({ name, slug, summary, source })
+  }
+
+  pages.set(
+    'components/index.md',
+    [
+      '---',
+      'title: The components',
+      'description: The Vue components of the project, read from resources/.',
+      'sidebar:',
+      '  order: 0',
+      ...(banner ? [banner.trimEnd()] : []),
+      '---',
+      '',
+      `${items.length} Vue components, read from \`resources/\`. Each name leads to its props, events and slots.`,
+      '',
+      '| Component | What it is |',
+      '| :--- | :--- |',
+      ...items.map(
+        (item) =>
+          `| [${item.name}](../${item.slug}/) | ${cell(item.summary)} |`,
+      ),
+      '',
+    ].join('\n'),
+  )
+
+  return pages
+}

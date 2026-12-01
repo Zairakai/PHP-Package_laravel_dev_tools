@@ -1,0 +1,102 @@
+/* Wider content, and tables that use the width instead of scrolling inside a narrow box. */
+:root {
+  --sl-content-width: 64rem;
+}
+.sl-markdown-content table {
+  display: table;
+  width: 100%;
+  table-layout: auto;
+}
+.sl-markdown-content th,
+.sl-markdown-content td {
+  vertical-align: top;
+}
+/* A long value wraps inside its cell instead of pushing the other columns. */
+/* The table of the settings has fixed columns: opening a folded value must not move the others. */
+.settings table {
+  table-layout: fixed;
+}
+.settings th:nth-child(1) {
+  width: 22%;
+}
+.settings th:nth-child(2) {
+  width: 28%;
+}
+.settings th:nth-child(3) {
+  width: 32%;
+}
+.settings th:nth-child(4) {
+  width: 18%;
+}
+.settings td {
+  overflow-wrap: anywhere;
+}
+.sl-markdown-content td code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+/* A folded long value keeps its indentation and scrolls in its cell instead of growing the page. */
+.sl-markdown-content td pre code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.sl-markdown-content details summary {
+  cursor: pointer;
+}
+.sl-markdown-content pre.long-value {
+  max-height: 22rem;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.8rem;
+  margin-top: 0.4rem;
+  padding: 0.6rem;
+}
+/* The folded value fills its cell: no side bar of the theme, no extra margins. */
+.settings details {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.settings pre.long-value {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0.4rem 0 0;
+}
+.settings summary {
+  font-weight: 400;
+}
+/* The colors of the highlighted values follow the theme of the site. */
+.settings pre.shiki,
+.settings pre.shiki span {
+  background: transparent;
+  color: var(--shiki-light);
+}
+:root[data-theme='dark'] .settings pre.shiki span {
+  color: var(--shiki-dark);
+}
+.settings pre.shiki {
+  border: 1px solid var(--sl-color-gray-5);
+}
+
+/* The name of a setting is a heading (so that the search leads to it), but it looks like the rest of the table. */
+.sl-markdown-content .settings h3.setting-name {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  scroll-margin-top: 5rem;
+}
+.settings small {
+  display: block;
+}
+/* The setting that the search or a link points to. */
+.settings tr:has(.setting-name:target) {
+  background: var(--sl-color-accent-low);
+}
+
+/* The table of contents is a plain list of links: no entry is marked as the current one. Starlight marks the heading
+   that reaches the top of the screen, which on a short page skips the last headings and keeps the one before at the end. */
+starlight-toc a[aria-current='true'] {
+  color: var(--sl-color-gray-3);
+}

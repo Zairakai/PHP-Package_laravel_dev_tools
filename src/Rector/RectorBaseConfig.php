@@ -5,8 +5,6 @@ declare(strict_types=1);
 namespace Zairakai\LaravelDevTools\Rector;
 
 use Rector\Configuration\RectorConfigBuilder;
-use Rector\Set\ValueObject\LevelSetList;
-use Rector\Set\ValueObject\SetList;
 use RectorLaravel\Set\LaravelSetList;
 use StanislasPoisson\DevTools\Rector;
 
@@ -37,11 +35,6 @@ final class RectorBaseConfig
             ->withPaths(self::resolvePaths($projectRoot, $extraPaths))
             ->withSkip(self::resolveSkips($projectRoot, $extraSkips))
             ->withSets([
-                LevelSetList::UP_TO_PHP_84,
-                SetList::CODE_QUALITY,
-                SetList::DEAD_CODE,
-                SetList::EARLY_RETURN,
-                SetList::TYPE_DECLARATION,
                 LaravelSetList::LARAVEL_110,
                 LaravelSetList::LARAVEL_CODE_QUALITY,
             ]);

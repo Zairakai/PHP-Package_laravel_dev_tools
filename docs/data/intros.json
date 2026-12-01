@@ -1,0 +1,17 @@
+{
+  "pint": {
+    "about": "Pint is the code style fixer. A project holds a complete `pint.json` that it edits, because Pint cannot extend a file: it is generated once from the rules of `php-dev-tools` and the Laravel layer of this package. The extension of an editor takes its path in its settings (`laravel-pint.configPath`)."
+  },
+  "phpstan": {
+    "about": "PHPStan analyses the code without running it. The `phpstan.neon` of a project includes `config/library.neon` (packages) or `config/app.neon` (applications), and its baseline: it only sets what is its own, such as the paths. The settings below are the ones of the base of `php-dev-tools` and the layer of this package."
+  },
+  "rector": {
+    "about": "Rector changes the code automatically. `RectorBaseConfig::configure()` gives the builder of Rector: the sets of PHP come from `php-dev-tools`, and this package adds the paths, the skips and the Laravel sets."
+  },
+  "phpinsights": {
+    "about": "PHP Insights gives scores to the code. The file of a project starts from `config/phpinsights.php` of this package, then adds the overrides of the project. The base sets the preset (Laravel), the exclusions, the requirements, and the false positives that Eloquent and the enums cause. A requirement can be set from the environment (for example `INSIGHTS_MIN_QUALITY`), for a pipeline or a run, without touching a file."
+  },
+  "markdownlint": {
+    "about": "markdownlint checks the Markdown files: headings, lists, links, code blocks. `config/.markdownlint.json` extends the one of `php-dev-tools`, which is the same as the one of the JavaScript projects, so that both hold the same Markdown rules. It needs Node.js."
+  }
+}

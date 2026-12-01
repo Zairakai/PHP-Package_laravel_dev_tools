@@ -448,18 +448,20 @@ php:metrics:
 pages:
   <<: *base_job
   stage: release
-  image: zairakai/node:latest-dev
+  # PHP, Composer and Node in one image: each version is installed with Composer, and its site is built with Node.
+  image: zairakai/php:latest-dev
   needs:
     - job: php:publish
   variables:
     GIT_DEPTH: 0
   before_script:
+    - php --version
     - node --version
   script:
     - bash docs/scripts/publish.sh
   # The next jobs of the runner must not find (and lint) the docs dependencies or what they generate.
   after_script:
-    - rm -rf docs/node_modules docs/.vitepress/dist docs/.vitepress/cache
+    - rm -rf docs/node_modules docs/dist docs/.astro docs/.vitepress/dist docs/.vitepress/cache
     - git clean -fdXq docs || true
   artifacts:
     paths:

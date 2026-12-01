@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace Zairakai\LaravelDevTools\Services;
 
+use FilesystemIterator;
+use RecursiveDirectoryIterator;
+use RecursiveIteratorIterator;
+use SplFileInfo;
 use Zairakai\LaravelDevTools\Contracts\PublishOutput;
 
 /**
@@ -18,6 +22,71 @@ final readonly class PlatformFilesPublisher
         private PublishOutput $output,
         private StubWriter $writer,
     ) {}
+
+    /**
+     * Publish the template of the documentation site (stubs/docs) into docs/ of the project.
+     *
+     * A file that equals the stub is refreshed, and one that the project changed is left alone (--force replaces it
+     * after a copy in .dev-tools-backup/). The placeholders PACKAGE_SLUG and PACKAGE_NAME are the ones of composer.json.
+     * Not included in the 'all' group: the site is an opt-in of the project.
+     */
+    public function publishDocs(
+        string $vendorPath,
+        string $basePath,
+        bool $force,
+        bool $fullstack = false,
+    ): bool {
+        $stubsDir = $vendorPath . '/stubs/docs';
+
+        if (! is_dir($stubsDir)) {
+            $this->output->error('Docs stubs directory not found: ' . $stubsDir);
+
+            return false;
+        }
+
+        // The template of the site, then (a full-stack project) the layer that adds the JavaScript, the Vue components
+        // and the Sass of resources/: a file of the layer takes the place of the one of the template.
+        $stubs = $this->docsStubs($stubsDir);
+
+        if (
+            $this->wantsFullstack($basePath, $fullstack)
+            && is_dir($vendorPath . '/stubs/docs-fullstack')
+        ) {
+            $stubs = [...$stubs, ...$this->docsStubs($vendorPath . '/stubs/docs-fullstack')];
+        }
+
+        $package      = $this->packageName($basePath);
+        $replacements = [
+            'PACKAGE_SLUG' => $this->shortName($package),
+            'PACKAGE_NAME' => $package,
+        ];
+        $results      = [];
+
+        foreach ($stubs as $relative => $stubFile) {
+            $target    = $basePath . '/docs/' . $relative;
+            $results[] = $this->publishProcessedFile(
+                stubFile: $stubFile,
+                targetFile: $target,
+                label: 'docs/' . $relative,
+                replacements: $replacements,
+                force: $force,
+                basePath: $basePath,
+            );
+
+            if (
+                is_file($target)
+                && str_ends_with($relative, '.sh')
+            ) {
+                chmod($target, 0755);
+            }
+        }
+
+        return ! in_array(
+            false,
+            $results,
+            true,
+        );
+    }
 
     /**
      * Publish the GitLab CI pipeline stub (.gitlab-ci.yml) into the project root.
@@ -90,11 +159,11 @@ final readonly class PlatformFilesPublisher
         $results = [];
 
         foreach ($files as $filename => $targetFile) {
-            $results[] = $this->publishGovernanceFile(
+            $results[] = $this->publishProcessedFile(
                 stubFile: $stubsDir . '/' . $filename,
                 targetFile: $targetFile,
                 label: $filename,
-                issuesUrl: $issuesUrl,
+                replacements: ['PACKAGE_GITLAB_ISSUES' => $issuesUrl],
                 force: $force,
                 basePath: $basePath,
             );
@@ -113,6 +182,33 @@ final readonly class PlatformFilesPublisher
     public function wantsFullstack(string $basePath, bool $asked = false): bool
     {
         return $asked || is_dir($basePath . '/node_modules/@zairakai/js-dev-tools');
+    }
+
+    /**
+     * The files of a folder of stubs that end with .stub: the path in docs/ (without .stub) and the file, in a stable order.
+     *
+     * @return array<string, string>
+     */
+    private function docsStubs(string $directory): array
+    {
+        $files    = [];
+        $iterator = new RecursiveIteratorIterator(
+            new RecursiveDirectoryIterator($directory, FilesystemIterator::SKIP_DOTS),
+        );
+
+        foreach ($iterator as $file) {
+            if (
+                $file instanceof SplFileInfo
+                && $file->isFile()
+                && str_ends_with($file->getFilename(), '.stub')
+            ) {
+                $files[substr($file->getPathname(), strlen($directory) + 1, -strlen('.stub'))] = $file->getPathname();
+            }
+        }
+
+        ksort($files);
+
+        return $files;
     }
 
     /**
@@ -179,21 +275,23 @@ final readonly class PlatformFilesPublisher
     }
 
     /**
-     * Publish a single governance file with placeholder replacement.
+     * Publish a single file of the package with placeholder replacement (a governance file, a file of the docs template).
      *
      * Logic (mirrors js-dev-tools publish_governance_file):
-     *  - Process stub: replace PACKAGE_GITLAB_ISSUES placeholder
+     *  - Process stub: replace the placeholders
      *  - If target exists and no force: compare processed hash with target hash
      *      → same hash: refresh (user hasn't modified, re-copy)
      *      → different hash: skip (user has modified, protect)
      *  - If target exists and force: overwrite unconditionally
      *  - If target missing: copy
+     *
+     * @param array<string, string> $replacements the placeholders of the stub and what they become
      */
-    private function publishGovernanceFile(
+    private function publishProcessedFile(
         string $stubFile,
         string $targetFile,
         string $label,
-        string $issuesUrl,
+        array $replacements,
         bool $force,
         string $basePath,
     ): bool {
@@ -205,11 +303,11 @@ final readonly class PlatformFilesPublisher
 
         // Replace placeholder in a temporary buffer for hash comparison
         $processed = str_replace(
-            'PACKAGE_GITLAB_ISSUES',
-            $issuesUrl,
+            array_keys($replacements),
+            array_values($replacements),
             (string) file_get_contents($stubFile),
         );
-        $tempFile  = sys_get_temp_dir() . '/ldt_governance_' . md5($label);
+        $tempFile  = sys_get_temp_dir() . '/ldt_stub_' . md5($label);
         file_put_contents($tempFile, $processed);
 
         $this->writer->ensureDirectory(dirname($targetFile));

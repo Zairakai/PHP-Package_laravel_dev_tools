@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E293B"/><stop offset="1" stop-color="#0B1020"/></linearGradient></defs>
-<path d="M512,104C512,46.601 465.399,0 408,0L104,0C46.601,0 0,46.601 0,104L0,408C0,465.399 46.601,512 104,512L408,512C465.399,512 512,465.399 512,408L512,104Z" fill="url(#g)"/>
-<path d="M190,150L100,236L190,322" fill="none" stroke="#F8FAFC" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M282,132L230,340" fill="none" stroke="#FF2D20" stroke-width="30" stroke-linecap="round"/>
-<path d="M322,150L412,236L322,322" fill="none" stroke="#F8FAFC" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="116" cy="420" r="20" fill="#F05340"/>
-<circle cx="186" cy="420" r="20" fill="#2563A8"/>
-<circle cx="256" cy="420" r="20" fill="#3E9B53"/>
-<circle cx="326" cy="420" r="20" fill="#6D4AC4"/>
-<circle cx="396" cy="420" r="20" fill="#0F766E"/>
+<defs><linearGradient id="bg-laravel-dev-tools" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A855F7"/><stop offset="1" stop-color="#DB2777"/></linearGradient><clipPath id="clip-laravel-dev-tools"><path d="M512,112C512,50 462,0 400,0H112C50,0 0,50 0,112V400C0,462 50,512 112,512H400C462,512 512,462 512,400Z"/></clipPath></defs>
+<path d="M512,112C512,50 462,0 400,0H112C50,0 0,50 0,112V400C0,462 50,512 112,512H400C462,512 512,462 512,400Z" fill="url(#bg-laravel-dev-tools)"/>
+<g clip-path="url(#clip-laravel-dev-tools)"><ellipse cx="256" cy="-120" rx="380" ry="260" fill="#FFFFFF" fill-opacity=".10"/></g>
+<path d="M512,112C512,50 462,0 400,0H112C50,0 0,50 0,112V400C0,462 50,512 112,512H400C462,512 512,462 512,400Z" fill="none" stroke="#FFFFFF" stroke-opacity=".22" stroke-width="4" transform="translate(2 2) scale(.992)"/>
+<rect x="64" y="64" width="384" height="398" rx="96" fill="#000000" fill-opacity=".14"/>
+<rect x="64" y="64" width="384" height="384" rx="96" fill="#FFFFFF" fill-opacity=".20" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="3"/>
+<g transform="translate(256 256) scale(0.7485) translate(-256.0 -236.0)"><path d="M190,150L100,236L190,322" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M282,132L230,340" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-opacity=".6" />
+<path d="M322,150L412,236L322,322" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />
+</g>
 </svg>

@@ -1,0 +1,30 @@
+// The pages that the sources of a full-stack project write by themselves, in one site: the reference of the PHP classes (read
+// from app/ and src/), the Vue components and the Sass (read from resources/ by vue.mjs and scss.mjs), and the overview of each.
+// The reference of the JavaScript and TypeScript is written by TypeDoc, from docs/astro.extend.mjs.
+// The project can replace this file to write other pages: its default export receives { root, dataDir, site, banner, ... } and
+// returns { pages, note }.
+import { apiPages } from './api.mjs'
+import { scssPages } from './scss.mjs'
+import { vuePages } from './vue.mjs'
+
+export default async ({ root, dataDir, site, banner }) => {
+  const pages = new Map()
+  const blob = site.version === 'next' ? 'main' : site.version
+  const withBanner = (text) =>
+    banner ? text.replace('---\n', `---\n${banner}`) : text
+  const counts = []
+
+  const php = apiPages({ root, repository: site.repository, blob, dataDir })
+  for (const [path, text] of php) pages.set(path, withBanner(text))
+  counts.push(`${php.size} of PHP`)
+
+  const vue = await vuePages({ root, banner })
+  vue.forEach((text, path) => pages.set(path, text))
+  if (vue.size) counts.push(`${vue.size} of Vue`)
+
+  const scss = scssPages({ root, banner })
+  scss.forEach((text, path) => pages.set(path, text))
+  if (scss.size) counts.push(`${scss.size} of Sass`)
+
+  return { pages, note: `${counts.join(', ')} pages of reference` }
+}

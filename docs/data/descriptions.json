@@ -1,0 +1,34 @@
+{
+  "phpstan.level": {
+    "description": "How strict the analysis is. The rule levels are cumulative, from the basic checks of level 0 up to the highest one. `max` is an alias for the highest level, so that an upgrade of PHPStan always runs the highest level.",
+    "url": "https://phpstan.org/user-guide/rule-levels"
+  },
+  "phpstan.tmpDir": {
+    "description": "The directory where PHPStan stores its cache files (by default `sys_get_temp_dir() . '/phpstan'`). A relative path is resolved from the directory of the config file.",
+    "url": "https://phpstan.org/config-reference#caching"
+  },
+  "phpstan.checkMissingCallableSignature": {
+    "description": "By default PHPStan does not complain when a callable or a closure has no signature. When set to true, it requires the signature in the callable syntax of the PHPDoc of PHPStan. Disabled by default, and it also requires level 6 and up.",
+    "url": "https://phpstan.org/config-reference#vague-typehints"
+  },
+  "phpstan.checkTooWideReturnTypesInProtectedAndPublicMethods": {
+    "description": "When set to true, it reports return typehints that could be narrowed down because some of the listed types are never returned from a public or protected method. For the private methods PHPStan does it by default.",
+    "url": "https://phpstan.org/config-reference#checktoowidereturntypesinprotectedandpublicmethods"
+  },
+  "phpstan.checkUninitializedProperties": {
+    "description": "When set to true, it reports the properties with a native type that were not initialized in the constructor of the class.",
+    "url": "https://phpstan.org/config-reference#checkuninitializedproperties"
+  },
+  "phpstan.reportUnmatchedIgnoredErrors": {
+    "description": "Reports the ignored errors that no longer match an error, both the `@phpstan-ignore` comments and the `ignoreErrors` entries. They can be removed automatically with `--fix`.",
+    "url": "https://phpstan.org/user-guide/ignoring-errors"
+  },
+  "rector.cacheDirectory": {
+    "description": "The directory where Rector keeps its cache (`withCache()` in the builder of Rector).",
+    "url": "https://getrector.com/documentation"
+  },
+  "rector.parallel": {
+    "description": "Rector processes the files in parallel processes (`withParallel()` in the builder of Rector).",
+    "url": "https://getrector.com/documentation"
+  }
+}

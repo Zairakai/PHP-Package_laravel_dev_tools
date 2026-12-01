@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://gitlab.com/zairakai/php-packages/laravel-dev-tools/-/raw/main/assets/icon.png" alt="Laravel Dev Tools" width="160">
+  <img src="https://gitlab.com/zairakai/php-packages/laravel-dev-tools/-/raw/main/assets/banner.png" alt="Laravel Dev Tools: the quality tools of the Laravel projects" width="720">
 </p>
 
 # Laravel Dev Tools
@@ -20,7 +20,7 @@
 
 One toolkit for the quality of the Laravel projects of Zairakai: Pint, PHPStan, Rector, PHP Insights, markdownlint, Git hooks, `make` targets and GitLab CI templates. It adapts to standalone packages and to full-stack applications, and it extends the rules of [`stanislas-poisson/php-dev-tools`](https://packagist.org/packages/stanislas-poisson/php-dev-tools).
 
-**Documentation: [laravel-dev-tools-8745c7.gitlab.io][docs]** (this guide, and the reference of every class, read from the source).
+**Documentation: [laravel-dev-tools-8745c7.gitlab.io][docs]** (the settings of the tools, what the package adds to a project, and the reference of every class, read from the source).
 
 ## The principle
 
@@ -172,7 +172,7 @@ A value that is not a number is ignored. The file of the project runs after the 
 
 ```bash
 php artisan dev-tools:publish --publish                 # everything
-php artisan dev-tools:publish --publish=quality         # a group: quality, style, testing, hooks, governance
+php artisan dev-tools:publish --publish=quality         # a group: quality, style, testing, hooks, governance, docs
 php artisan dev-tools:publish --publish=pint            # a single file: phpstan, baseline, rector, insights,
                                                         # pint, markdownlint, markdownlintignore, phpunit, gitlab-ci
 php artisan dev-tools:publish --fullstack               # Makefile for PHP and JS
@@ -181,6 +181,8 @@ php artisan dev-tools:publish --fullstack               # Makefile for PHP and J
 `make setup-check` tells which files of the setup are missing or differ from what the package publishes now (it writes nothing, and exits with 1 when a file is missing or different). A file that differs can be a change of the project or a file late on the package: the check shows the difference, you decide what to keep.
 
 The check also runs by itself after `composer update`, for information only (it never fails the update): the plugin lists the files that are late and says to run `make setup-update`.
+
+The group `docs` publishes the template of the documentation site into `docs/` (Astro and Starlight): the generator, the version selector, the footer and the reference of the classes, read from `src/`. It is an opt-in, and not part of `--publish`. A file that equals the template is refreshed, one that the project changed is left alone (`--force` replaces it, after a copy in `.dev-tools-backup/`). The site is built in the PHP image (PHP, Composer and Node): `cd docs && npm install && npm run build`, and the job `pages` of the pipeline publishes every released version. In a full-stack project, `js-dev-tools` hands its `--publish=docs` over to this group, which adds the front end: the TypeScript of `resources/` (TypeDoc), its Vue components (`vue-docgen-api`) and its documented Sass (SassDoc comments) are read by themselves, and the PHP classes are read from `app/` (a package: from `src/`). The site shows `assets/banner.png` and `assets/icon.svg` of the project.
 
 The setup also gives each project the Makefile, `.editorconfig`, the Composer scripts of the package and the block of the tools in `.gitignore` (the group `setup`: `--publish=setup`, or one key at a time: `makefile`, `editorconfig`, `composer-scripts`, `gitignore`). `make setup-check` and `make setup-update` cover them too. The CI file and the governance files are not checked: a project makes them its own when it publishes them.
 
