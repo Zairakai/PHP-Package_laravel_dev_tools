@@ -77,6 +77,25 @@ Reserved to the maintainer. Tags are plain `X.Y.Z`, signed and annotated, and ma
 
 ---
 
+## Documentation site
+
+The site has the settings of the quality tools, what the package adds to a project (the `make` targets, the Git hooks, the jobs of the GitLab CI) and the reference of every class. All of it is **generated** from the package, so it cannot drift from the code: the settings are read from the configuration files and from the tools themselves, and the classes from the docblocks of `src/`. Write the documentation where the class or the method is written.
+
+| Where | What |
+| :--- | :--- |
+| `docs/data/guides/*.md` | The guides, written by hand, with their own front matter. |
+| `docs/data/project/install.md` | The page on the install and the setup. |
+| `docs/data/intros.json` | What each tool is, at the top of its page. |
+| `docs/data/reasons.json` | Why the package sets a value. A reason without a setting stops the build. |
+| `docs/data/descriptions.json` | What a setting does, when the tool does not say. |
+| `docs/scripts/` | The generator: `extract.mjs` (the tools), `api.mjs` (the classes), `project.mjs` (the `make` targets, the hooks and the CI), `dump.php` (what the PHP tools say about themselves). |
+
+- Try the site, in the PHP image (it has PHP, Composer and Node): `composer install`, then `cd docs && npm ci && npm run build`, and serve `docs/dist`.
+- The job `pages` of the pipeline builds the site of every released version from its own tag, and of `main` as `next`. Only the latest version is indexed.
+- The pages and the assets are generated and not committed.
+
+---
+
 ## Language
 
 Code, comments, commits, issues and merge requests are in English.

@@ -7,6 +7,7 @@
 #   bash setup-package.sh --publish              # Publish all configs to config/dev-tools/
 #   bash setup-package.sh --publish=quality      # Publish quality group
 #   bash setup-package.sh --publish=pint         # Publish specific config
+#   bash setup-package.sh --publish=docs         # Publish the template of the documentation site (docs/)
 #   bash setup-package.sh --with-hooks           # Also activate the git hooks of laravel-dev-tools
 #   bash setup-package.sh --fullstack            # Force full-stack Makefile + CI stub (PHP + JS)
 #   bash setup-package.sh --force                # Force overwrite existing files
@@ -75,7 +76,8 @@ for arg in "$@"; do
       echo "  testing    phpunit"
       echo "  hooks      git hooks of laravel-dev-tools (core.hooksPath)"
       echo "  gitlab-ci  .gitlab-ci.yml (opt-in, not included in 'all')"
-      echo "  all        everything except gitlab-ci"
+      echo "  docs       the documentation site (docs/), PHP only or PHP and JS in one site (opt-in, not included in 'all')"
+      echo "  all        everything except gitlab-ci and docs"
       echo ""
       echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
       echo "  Specific configs (--publish=<key>)"
@@ -94,6 +96,7 @@ for arg in "$@"; do
       echo "  gitignore         → the block of the dev-tools, in .gitignore"
       echo "  hooks             → core.hooksPath"
       echo "  gitlab-ci         → .gitlab-ci.yml"
+      echo "  docs              → docs/ (the template of the documentation site: the generator, the components, the reference of the classes)"
       echo "  governance        → SECURITY.md, CONTRIBUTING.md, CODE_OF_CONDUCT.md"
       echo ""
       exit 0

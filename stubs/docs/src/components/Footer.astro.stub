@@ -1,0 +1,20 @@
+---
+// The footer of Starlight, then who made the package and where it lives. The data is the one of composer.json,
+// written to src/site.json by scripts/generate.mjs.
+import Default from '@astrojs/starlight/components/Footer.astro'
+import site from '../site.json'
+---
+
+<Default {...Astro.props}><slot /></Default>
+<p class="credits">
+  Created by <a href={site.author.url} target="_blank" rel="noopener">{site.author.name}<span class="sr-only" data-pagefind-ignore> (opens in a new tab)</span></a>
+  <span aria-hidden="true">·</span> <a href={site.repository} target="_blank" rel="noopener">Source on {site.host}<span class="sr-only" data-pagefind-ignore> (opens in a new tab)</span></a>
+  <span aria-hidden="true">·</span> <a href={site.registry.url} target="_blank" rel="noopener">{site.registry.label}<span class="sr-only" data-pagefind-ignore> (opens in a new tab)</span></a>
+  <span aria-hidden="true">·</span> <a href={site.issues} target="_blank" rel="noopener">Issues<span class="sr-only" data-pagefind-ignore> (opens in a new tab)</span></a>
+  <span aria-hidden="true">·</span> {site.license} license
+</p>
+
+<style>
+  .credits { display: flex; flex-wrap: wrap; gap: 0 0.5rem; margin-top: 1rem; font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
+  .credits a { color: inherit; text-decoration: underline; }
+</style>

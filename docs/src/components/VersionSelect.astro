@@ -1,0 +1,86 @@
+---
+// The version selector: it sits in the header, next to the theme. The list comes from versions.json at the root
+// of the site, so a new release only has to rebuild that file. This build knows its own version and its folder.
+import Default from '@astrojs/starlight/components/ThemeSelect.astro'
+const version = import.meta.env.PUBLIC_DOCS_VERSION ?? 'next'
+const root = import.meta.env.PUBLIC_DOCS_ROOT ?? '/'
+const folder = import.meta.env.PUBLIC_DOCS_FOLDER ?? ''
+---
+
+<label class="version-select">
+  <span class="sr-only">Version of the documentation</span>
+  <select class="version-input" data-version={version} data-root={root} data-folder={folder}>
+    <option value="">{version}</option>
+  </select>
+</label>
+<Default {...Astro.props}><slot /></Default>
+
+<script>
+  // The header and the mobile menu each have a copy of the selector: all of them behave the same.
+  // versions.json: { latest, versions: ["2.0.0", "1.1.2", ...], next: true }. The latest is the root of the site, main is next.
+  type Versions = { latest: string | null; versions: string[]; next: boolean }
+  const entries = (data: Versions) => {
+    const list: { version: string; folder: string; label: string }[] = []
+    if (data.latest) list.push({ version: data.latest, folder: '', label: `${data.latest} (latest)` })
+    if (data.next) {
+      list.push({ version: 'next', folder: data.latest ? 'next/' : '', label: data.latest ? 'next (unreleased)' : 'next' })
+    }
+    for (const version of data.versions) {
+      if (version !== data.latest) list.push({ version, folder: `${version}/`, label: version })
+    }
+    return list
+  }
+  const selects = document.querySelectorAll<HTMLSelectElement>('select.version-input')
+  const list = selects.length
+    ? fetch(`${selects[0]!.dataset.root}versions.json`).then((response) => response.json()).catch(() => null)
+    : null
+  selects.forEach((select) => {
+    const { version, root, folder } = select.dataset
+    list?.then((data: Versions | null) => {
+      if (!data) return
+      select.replaceChildren(
+        ...entries(data).map((item) => {
+          const option = document.createElement('option')
+          option.value = item.folder
+          option.textContent = item.label
+          option.selected = item.version === version
+          return option
+        }),
+      )
+    })
+    select.addEventListener('change', async () => {
+      // The same page in the other version, or its home when that page does not exist there.
+      const page = location.pathname.slice(`${root}${folder}`.length)
+      const target = `${root}${select.value}${page}`
+      const found = await fetch(target, { method: 'HEAD' }).then((r) => r.ok).catch(() => false)
+      location.href = found ? target : `${root}${select.value}`
+    })
+  })
+</script>
+
+<style>
+  .version-select { display: flex; align-items: center; }
+  /* No native look: the operating system draws its own highlight at the corners of a rounded select.
+     The control is drawn here, with its own chevron, and follows the theme of the site. */
+  select {
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    color: var(--sl-color-text);
+    background-color: var(--sl-color-bg-nav);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='%238b8f98' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.5rem center;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.4rem;
+    padding: 0.3rem 1.9rem 0.3rem 0.6rem;
+    font: inherit;
+    font-size: var(--sl-text-sm);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  select:hover { border-color: var(--sl-color-gray-3); }
+  select:focus-visible { border-color: var(--sl-color-accent); box-shadow: 0 0 0 2px var(--sl-color-accent-low); }
+  /* The list that opens follows the theme too. */
+  select option { background: var(--sl-color-bg); color: var(--sl-color-text); }
+</style>

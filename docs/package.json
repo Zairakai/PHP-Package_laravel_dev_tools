@@ -1,18 +1,21 @@
 {
-  "name": "laravel-dev-tools-docs",
+  "name": "php-dev-tools-docs",
   "private": true,
   "type": "module",
+  "description": "The documentation site of stanislas-poisson/php-dev-tools, generated from the configuration of the package.",
   "scripts": {
     "generate": "node scripts/generate.mjs",
-    "dev": "npm run generate && vitepress dev",
-    "build": "npm run generate && vitepress build",
-    "preview": "vitepress preview"
+    "build": "node scripts/generate.mjs && NODE_ENV=production astro build",
+    "dev": "node scripts/generate.mjs && astro dev"
   },
-  "devDependencies": {
+  "dependencies": {
+    "@astrojs/markdown-remark": "7.3.10",
+    "@astrojs/starlight": "0.43.2",
+    "astro": "7.4.13",
+    "markdownlint": "0.42.2",
+    "neon-js": "1.1.2",
     "php-parser": "3.7.0",
-    "vitepress": "1.6.4"
-  },
-  "overrides": {
-    "vite": "^6.4.3"
+    "rehype-external-links": "3.0.0",
+    "shiki": "4.6.0"
   }
 }

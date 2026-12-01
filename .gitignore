@@ -50,11 +50,20 @@ GEMINI.md
 # ----------------
 /vendor
 /node_modules
+/docs/node_modules
 .npm/
 
 # Build output
 # ----------------
 /build
+# The documentation site: its pages and assets are generated from the package
+/docs/dist/
+/docs/.astro/
+/docs/public/
+/docs/.dump.json
+/docs/src/assets/
+/docs/src/content/docs/
+/docs/src/site.json
 /public/
 
 # Laravel runtime

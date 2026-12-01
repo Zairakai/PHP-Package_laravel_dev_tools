@@ -1,0 +1,53 @@
+// What this project adds to the documentation site: the reference of its JavaScript and TypeScript, written by TypeDoc from
+// resources/ (js or ts) when there are TypeScript files there. The Vue components and the Sass are read by docs/scripts.
+import { existsSync, readdirSync, statSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import { join } from 'node:path'
+
+const root = fileURLToPath(new URL('../', import.meta.url))
+
+const hasTypeScript = (dir) =>
+  existsSync(dir) &&
+  readdirSync(dir).some((name) => {
+    const path = join(dir, name)
+    if (name === 'node_modules') return false
+
+    return statSync(path).isDirectory()
+      ? hasTypeScript(path)
+      : /\.tsx?$/.test(name) && !name.endsWith('.d.ts')
+  })
+
+const directories = ['resources/js', 'resources/ts'].filter((directory) =>
+  hasTypeScript(join(root, directory)),
+)
+const extension = { plugins: [], sidebar: [] }
+
+if (directories.length) {
+  const { default: starlightTypeDoc, typeDocSidebarGroup } =
+    await import('starlight-typedoc')
+
+  extension.plugins.push(
+    starlightTypeDoc({
+      entryPoints: directories.map((directory) => `../${directory}`),
+      tsconfig: existsSync(join(root, 'tsconfig.json'))
+        ? '../tsconfig.json'
+        : undefined,
+      output: 'javascript',
+      sidebar: { label: 'JavaScript', collapsed: true },
+      typeDoc: {
+        readme: 'none',
+        entryPointStrategy: 'expand',
+        exclude: ['**/*.test.*', '**/*.spec.*', '**/*.d.ts'],
+        excludeExternals: true,
+        skipErrorChecking: true,
+        excludePrivate: true,
+        excludeProtected: true,
+        excludeInternal: true,
+        sort: ['source-order'],
+      },
+    }),
+  )
+  extension.sidebar.push(typeDocSidebarGroup)
+}
+
+export default extension

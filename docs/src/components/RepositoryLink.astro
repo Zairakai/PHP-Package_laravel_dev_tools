@@ -1,0 +1,27 @@
+---
+// The link to the repository in the header: the icon of GitHub and a short text, so that it is clear where it goes.
+// The address is the one of package.json, written to src/site.json by scripts/generate.mjs.
+import { Icon } from '@astrojs/starlight/components'
+import site from '../site.json'
+---
+
+<a class="repository" href={site.repository} target="_blank" rel="noopener" aria-label={`Source code on ${site.host} (opens in a new tab)`}>
+  <Icon name={site.host.toLowerCase()} size="1.25rem" />
+  <span>{site.host}</span>
+</a>
+
+<style>
+  .repository {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--sl-color-text-accent);
+    font-size: var(--sl-text-sm);
+    text-decoration: none;
+  }
+  .repository:hover { color: var(--sl-color-white); }
+  /* On a narrow screen only the icon stays, as the header is short of room. */
+  @media (max-width: 50rem) {
+    .repository span { display: none; }
+  }
+</style>

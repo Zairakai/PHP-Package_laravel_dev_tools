@@ -1,0 +1,24 @@
+{
+  "name": "PACKAGE_SLUG-docs",
+  "private": true,
+  "type": "module",
+  "description": "The documentation site of PACKAGE_NAME, generated from the files of the package: the PHP classes, and the JavaScript, the Vue components and the Sass of resources/.",
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "build": "node scripts/generate.mjs && NODE_ENV=production astro build",
+    "dev": "node scripts/generate.mjs && astro dev"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "7.3.10",
+    "@astrojs/starlight": "0.43.2",
+    "astro": "7.4.13",
+    "php-parser": "3.7.0",
+    "rehype-external-links": "3.0.0",
+    "shiki": "4.6.0",
+    "starlight-typedoc": "0.23.3",
+    "typedoc": "0.28.20",
+    "typedoc-plugin-markdown": "4.14.1",
+    "typescript": "^6.0.3",
+    "vue-docgen-api": "4.79.2"
+  }
+}
