@@ -57,9 +57,11 @@ latest=""
 build() {
   (
     cd "$1"
-    # The site reads the configs of the package and of the tools it installs: they are installed at the root (no script:
-    # the setup of the package must not write in the checkout), then the ones of the site.
+    # The site reads the sources of the package, and the tools it installs: Composer installs them at the root (no
+    # script: the setup of the package must not write in the checkout), then npm installs the ones of the site.
     composer install --no-interaction --no-progress --prefer-dist --no-scripts --quiet
+    # A project with JavaScript has its own dependencies too (the TypeScript of the project, for the reference of the JS)
+    [ -f package.json ] && npm ci --ignore-scripts --no-audit --no-fund --silent
     (cd docs && npm ci --no-audit --no-fund --silent)
     cd docs
     # The versions before the current site (VitePress) read DOCS_BASE, DOCS_ROOT and DOCS_SOURCE_REF: both sets are given.
