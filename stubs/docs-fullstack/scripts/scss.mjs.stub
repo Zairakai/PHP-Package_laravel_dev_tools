@@ -1,0 +1,226 @@
+// The reference of the Sass of a project, read from resources/ (the files .scss): the functions, the mixins, the variables and
+// the placeholders that have a SassDoc comment (lines that start with ///). The pages cannot drift from the code.
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+import { join, relative } from 'node:path'
+
+const KINDS = {
+  functions: ['Functions', 'The functions of the Sass of the project.'],
+  mixins: ['Mixins', 'The mixins of the Sass of the project.'],
+  variables: ['Variables', 'The variables of the Sass of the project.'],
+  placeholders: [
+    'Placeholders',
+    'The placeholders (%name) of the Sass of the project.',
+  ],
+}
+
+const cell = (text) =>
+  String(text ?? '')
+    .replace(/\|/g, '\\|')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/\{/g, '&#123;')
+    .replace(/\}/g, '&#125;')
+const prose = (text) =>
+  text.replace(/</g, '&lt;').replace(/\{/g, '&#123;').replace(/\}/g, '&#125;')
+
+const walk = (dir) =>
+  readdirSync(dir).flatMap((name) => {
+    const path = join(dir, name)
+    if (name === 'node_modules') return []
+
+    return statSync(path).isDirectory()
+      ? walk(path)
+      : path.endsWith('.scss')
+        ? [path]
+        : []
+  })
+
+const dedent = (text) => {
+  const lines = text.split('\n')
+  const indent = Math.min(
+    ...lines.filter((l) => l.trim()).map((l) => /^ */.exec(l)[0].length),
+    Infinity,
+  )
+
+  return lines
+    .map((l) => l.slice(Number.isFinite(indent) ? indent : 0))
+    .join('\n')
+    .trim()
+}
+
+// The text of a comment block, without the separators and the leading slashes.
+function parseBlock(lines) {
+  const text = lines.map((line) => line.replace(/^\s*\/\/\/ ?/, ''))
+  const description = []
+  const params = []
+  const examples = []
+  let returns = ''
+  let mode = 'description'
+  let example = []
+
+  for (const line of text) {
+    if (/^=+$/.test(line.trim())) continue
+    const tag = /^@(\w+)\s*(.*)$/.exec(line)
+
+    if (tag) {
+      if (mode === 'example' && example.length) {
+        examples.push(dedent(example.join('\n')))
+        example = []
+      }
+      mode = tag[1]
+      if (tag[1] === 'param') {
+        const match = /^(?:\{([^}]+)\}\s*)?(\$[\w-]+)\s*(?:-\s*)?(.*)$/.exec(
+          tag[2],
+        )
+        if (match)
+          params.push({
+            type: match[1] ?? '',
+            name: match[2],
+            description: match[3],
+          })
+      } else if (tag[1] === 'return') {
+        returns = tag[2].replace(/^\{[^}]+\}\s*-?\s*/, '')
+      } else if (
+        tag[1] === 'example' &&
+        tag[2] &&
+        !/^(?:scss|sass|css)$/.test(tag[2])
+      ) {
+        example.push(tag[2])
+      }
+    } else if (mode === 'example') {
+      example.push(line)
+    } else if (mode === 'description') {
+      description.push(line)
+    }
+  }
+  if (example.length) examples.push(dedent(example.join('\n')))
+
+  return {
+    description: description.join('\n').trim(),
+    params,
+    returns,
+    examples,
+  }
+}
+
+// What a declaration looks like, by kind: the name, then the signature when there is one.
+const PATTERNS = [
+  ['functions', /^@function ([\w-]+)\((.*)\)\s*\{/],
+  ['mixins', /^@mixin ([\w-]+)(?:\((.*)\))?\s*\{/],
+  ['variables', /^\$([\w-]+):/],
+  ['placeholders', /^%([\w-]+)\s*\{/],
+]
+
+function entriesOf(file) {
+  const entries = []
+  let block = []
+
+  for (const line of readFileSync(file, 'utf8').split('\n')) {
+    if (/^\s*\/\/\//.test(line) && !/^\s{2,}/.test(line)) {
+      block.push(line)
+      continue
+    }
+    let found = null
+    for (const [kind, pattern] of PATTERNS) {
+      const match = pattern.exec(line)
+      if (match) {
+        found = [kind, match[1], match[2]]
+        break
+      }
+    }
+
+    if (found && block.length) {
+      const [kind, name, signature] = found
+      if (!name.startsWith('-'))
+        entries.push({ kind, name, signature, ...parseBlock(block) })
+    }
+    block = []
+  }
+
+  return entries
+}
+
+export function scssPages({ root, banner = '' }) {
+  const resources = join(root, 'resources')
+  const pages = new Map()
+  const files = existsSync(resources) ? walk(resources).sort() : []
+  const all = files.flatMap((file) =>
+    entriesOf(file).map((entry) => ({
+      ...entry,
+      source: relative(root, file),
+    })),
+  )
+
+  if (!all.length) return pages
+
+  const sections = []
+
+  for (const [kind, [title, summary]] of Object.entries(KINDS)) {
+    const entries = all
+      .filter((entry) => entry.kind === kind)
+      .sort((a, b) => a.name.localeCompare(b.name))
+    if (!entries.length) continue
+
+    const lines = [
+      '---',
+      `title: ${title}`,
+      `description: ${JSON.stringify(summary)}`,
+      ...(banner ? [banner.trimEnd()] : []),
+      '---',
+      '',
+      summary,
+      '',
+    ]
+
+    for (const entry of entries) {
+      const heading =
+        kind === 'functions' || kind === 'mixins'
+          ? `${entry.name}(${entry.signature ?? ''})`
+          : kind === 'placeholders'
+            ? `%${entry.name}`
+            : `$${entry.name}`
+      lines.push(`## ${heading.replace(/[{}<]/g, '')}`, '')
+      if (entry.description) lines.push(prose(entry.description), '')
+      lines.push(`Source: \`${entry.source}\``, '')
+      if (entry.params.length) {
+        lines.push(
+          '| Parameter | Type | Description |',
+          '| :--- | :--- | :--- |',
+        )
+        entry.params.forEach((p) =>
+          lines.push(
+            `| \`${p.name}\` | \`${cell(p.type)}\` | ${cell(p.description)} |`,
+          ),
+        )
+        lines.push('')
+      }
+      if (entry.returns) lines.push(`**Returns** ${prose(entry.returns)}`, '')
+      entry.examples.forEach((example) =>
+        lines.push('```scss', example, '```', ''),
+      )
+    }
+
+    pages.set(`styles/${kind}.md`, lines.join('\n'))
+    sections.push(`- [${title}](../${kind}/): ${entries.length} documented`)
+  }
+
+  pages.set(
+    'styles/index.md',
+    [
+      '---',
+      'title: The styles',
+      'description: The Sass of the project, read from resources/.',
+      'sidebar:',
+      '  order: 0',
+      ...(banner ? [banner.trimEnd()] : []),
+      '---',
+      '',
+      'The documented Sass of the project, read from the SassDoc comments of `resources/`.',
+      '',
+      ...sections,
+      '',
+    ].join('\n'),
+  )
+
+  return pages
+}

@@ -64,6 +64,9 @@ final readonly class ConfigStubPublisher
         'governance' => [
             'governance',
         ],
+        'docs'       => [
+            'docs',
+        ],
         'all'        => [
             'phpstan',
             'rector',
@@ -155,6 +158,7 @@ final readonly class ConfigStubPublisher
             'hooks'              => $this->publishHooks(...),
             'gitlab-ci'          => $this->publishGitlabCi(...),
             'governance'         => $this->publishGovernanceFiles(...),
+            'docs'               => $this->publishDocs(...),
             'makefile'           => $this->base->makefile(...),
             'editorconfig'       => $this->base->editorConfig(...),
             'composer-scripts'   => $this->base->composerScripts(...),
@@ -165,6 +169,11 @@ final readonly class ConfigStubPublisher
         return null === $publish
             ? $this->unknownKey($key)
             : $publish($vendorPath, $basePath, $force, $fullstack);
+    }
+
+    public function publishDocs(string $vendorPath, string $basePath, bool $force, bool $fullstack = false): bool
+    {
+        return $this->platform->publishDocs($vendorPath, $basePath, $force, $fullstack);
     }
 
     // Public API - individual file publishers

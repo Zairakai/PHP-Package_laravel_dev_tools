@@ -481,6 +481,23 @@ final class RepositoryStructureTest extends TestCase
     }
 
     #[Test]
+    public function it_opens_the_readme_with_the_banner(): void
+    {
+        $readme = (string) file_get_contents($this->root('README.md'));
+
+        self::assertStringContainsString('assets/banner.png', $readme);
+        self::assertStringStartsWith('<p align="center">', $readme);
+    }
+
+    #[Test]
+    public function it_reads_the_classes_of_a_package_in_src_and_those_of_an_application_in_app(): void
+    {
+        $api = (string) file_get_contents($this->root('stubs/docs/scripts/api.mjs.stub'));
+
+        self::assertStringContainsString("['src', 'app']", $api);
+    }
+
+    #[Test]
     public function it_reads_the_configuration_of_config_dev_tools_before_the_root(): void
     {
         $config = (string) file_get_contents($this->root('scripts/config.sh'));
@@ -489,6 +506,16 @@ final class RepositoryStructureTest extends TestCase
             strpos($config, '${PROJECT_ROOT}/${filename}" ]]'),
             strpos($config, '${PROJECT_ROOT}/config/dev-tools/${filename}" ]]'),
         );
+    }
+
+    #[Test]
+    public function it_says_in_its_help_that_it_publishes_the_docs_because_js_dev_tools_looks_for_it(): void
+    {
+        // js-dev-tools hands its --publish=docs over to this package only when the help of setup-package.sh says "docs".
+        $help = (string) shell_exec('bash ' . escapeshellarg($this->root('scripts/setup-package.sh')) . ' --help 2>&1');
+
+        self::assertStringContainsString('docs', $help);
+        self::assertStringContainsString('--publish=docs', (string) file_get_contents($this->root('scripts/setup-package.sh')));
     }
 
     // Settings that must stay
@@ -551,15 +578,6 @@ final class RepositoryStructureTest extends TestCase
     {
         self::assertFileExists($this->root('stubs/githooks/' . $hook));
         self::assertTrue(is_executable($this->root('stubs/githooks/' . $hook)));
-    }
-
-    #[Test]
-    public function it_shows_the_icon_in_the_readme_and_not_the_banner(): void
-    {
-        $readme = (string) file_get_contents($this->root('README.md'));
-
-        self::assertStringContainsString('assets/icon.png', $readme);
-        self::assertStringNotContainsString('banner', $readme);
     }
 
     #[Test]

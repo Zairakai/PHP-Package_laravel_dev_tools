@@ -24,6 +24,7 @@ use Zairakai\LaravelDevTools\Services\LaravelPublishOutput;
  *   --publish=style    → publish style group (pint, markdownlint, markdownlintignore)
  *   --publish=testing  → publish testing group (phpunit)
  *   --publish=hooks    → activate the git hooks of laravel-dev-tools
+ *   --publish=docs     → publish the template of the documentation site (docs/), opt-in
  *   --publish=pint     → publish a single config file by key
  *
  * Git hooks:
