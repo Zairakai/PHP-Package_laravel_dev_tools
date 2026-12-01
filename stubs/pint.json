@@ -214,7 +214,11 @@
       "use": "echo"
     },
     "heredoc_to_nowdoc": true,
-    "escape_implicit_backslashes": true,
+    "string_implicit_backslashes": {
+      "single_quoted": "ignore",
+      "double_quoted": "escape",
+      "heredoc": "escape"
+    },
     "not_operator_with_successor_space": true,
     "object_operator_without_whitespace": true,
     "standardize_not_equals": true,
