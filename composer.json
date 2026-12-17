@@ -45,7 +45,7 @@
   "require": {
     "php": "^8.4",
     "composer-plugin-api": "^2.0",
-    "composer/semver": "^3.6.0",
+    "composer/semver": "^3.6.2",
     "driftingly/rector-laravel": "^2.7.3",
     "larastan/larastan": "^3.16.0",
     "nikic/php-parser": "^5.10",
@@ -60,7 +60,7 @@
     "illuminate/filesystem": "^12.0 || ^13.0",
     "illuminate/support": "^12.0 || ^13.0",
     "orchestra/testbench": "^10.0 || ^11.4.0",
-    "phpunit/phpunit": "^12.5.48"
+    "phpunit/phpunit": "^12.5.50"
   },
   "suggest": {
     "enlightn/enlightn": "Security and performance analysis (Laravel apps only)",
