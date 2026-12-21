@@ -50,7 +50,7 @@
     "larastan/larastan": "^3.16.0",
     "nikic/php-parser": "^5.10",
     "phpmetrics/phpmetrics": "^2.12",
-    "stanislas-poisson/php-dev-tools": "^2.1.1"
+    "stanislas-poisson/php-dev-tools": "^2.2.0"
   },
   "require-dev": {
     "composer/composer": "^2.11.4",
