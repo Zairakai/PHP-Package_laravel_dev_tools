@@ -46,10 +46,10 @@
     "php": "^8.4",
     "composer-plugin-api": "^2.0",
     "composer/semver": "^3.6.2",
-    "driftingly/rector-laravel": "^2.7.3",
     "larastan/larastan": "^3.16.0",
     "nikic/php-parser": "^5.10",
     "phpmetrics/phpmetrics": "^2.12",
+    "rector/rector": "^2.9.7",
     "stanislas-poisson/php-dev-tools": "^2.2.0"
   },
   "require-dev": {
@@ -95,7 +95,7 @@
     },
     "optimize-autoloader": true,
     "platform": {
-      "php": "8.4.0"
+      "php": "8.4.1"
     },
     "preferred-install": "dist",
     "process-timeout": 0,
