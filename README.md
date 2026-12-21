@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://gitlab.com/zairakai/php-packages/laravel-dev-tools/-/raw/main/assets/banner.png" alt="Laravel Dev Tools: the quality tools of the Laravel projects" width="720">
+  <img src="https://gitlab.com/zairakai/php-packages/laravel-dev-tools/-/raw/main/assets/banner.png" width="720" alt="Laravel Dev Tools: the quality tools of the Laravel projects" style="display: block; width: 100%; max-width: 720px; margin: 0 auto;">
 </p>
 
 # Laravel Dev Tools
@@ -266,7 +266,17 @@ See [CONTRIBUTING.md][contributing] for the workflow and the quality standards. 
 
 ## Statistics
 
-![Statistics of laravel-dev-tools][stats-card]
+<details>
+<summary>Show the statistics</summary>
+
+<p style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 8px; max-width: 888px; margin: 0 auto;">
+  <img src="https://gitlab.com/zairakai/gitlab-profile/-/raw/main/assets/projects/laravel-dev-tools.svg" width="440" style="width: 100%; max-width: 440px; justify-self: center;" alt="Statistics of laravel-dev-tools" />
+  <img src="https://gitlab.com/zairakai/gitlab-profile/-/raw/main/assets/charts/projects/laravel-dev-tools/activity.svg" width="440" style="width: 100%; max-width: 440px; justify-self: center;" alt="Activity of laravel-dev-tools" />
+  <img src="https://gitlab.com/zairakai/gitlab-profile/-/raw/main/assets/charts/projects/laravel-dev-tools/punch-card.svg" width="440" style="width: 100%; max-width: 440px; justify-self: center;" alt="Punch card of laravel-dev-tools" />
+  <img src="https://gitlab.com/zairakai/gitlab-profile/-/raw/main/assets/charts/projects/laravel-dev-tools/releases.svg" width="440" style="width: 100%; max-width: 440px; justify-self: center;" alt="Releases of laravel-dev-tools" />
+</p>
+
+</details>
 
 ## Getting Help
 
@@ -304,4 +314,3 @@ See [CONTRIBUTING.md][contributing] for the workflow and the quality standards. 
 [contributing]: ./CONTRIBUTING.md
 [docs]: https://laravel-dev-tools-8745c7.gitlab.io
 [docs-badge]: https://img.shields.io/badge/docs-online-blue
-[stats-card]: https://gitlab.com/zairakai/gitlab-profile/-/raw/main/assets/projects/laravel-dev-tools.svg
