@@ -120,7 +120,6 @@ CORE_PACKAGES=(
   "larastan/larastan"
   "phpmetrics/phpmetrics"
   "rector/rector"
-  "driftingly/rector-laravel"
   "nunomaduro/phpinsights"
 )
 

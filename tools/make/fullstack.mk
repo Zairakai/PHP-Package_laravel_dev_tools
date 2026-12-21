@@ -92,3 +92,9 @@ endif
 ifneq ($(NPM_DIRECTORY_TOOLS_AVAILABLE),false)
 include $(LARAVEL_DIRECTORY_TOOLS_MAKE_DIR)fullstack-js.mk
 endif
+
+# Local targets of the project: every .make/*.mk of the project is loaded, once (js-dev-tools and laravel-dev-tools share the guard)
+ifndef ZAIRAKAI_PROJECT_MAKE_LOADED
+ZAIRAKAI_PROJECT_MAKE_LOADED := true
+include $(wildcard .make/*.mk)
+endif

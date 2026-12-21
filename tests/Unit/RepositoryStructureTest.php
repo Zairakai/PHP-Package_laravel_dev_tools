@@ -306,7 +306,7 @@ final class RepositoryStructureTest extends TestCase
         self::assertIsArray($composer['config']);
         self::assertSame(0, $composer['config']['process-timeout']);
         self::assertSame([
-            'php' => '8.4.0',
+            'php' => '8.4.1',
         ], $composer['config']['platform']);
         self::assertSame([
             'ignore-severity' => [
