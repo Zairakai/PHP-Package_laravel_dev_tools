@@ -63,3 +63,9 @@ include $(LARAVEL_DIRECTORY_TOOLS_MAKE_DIR)utils.mk
 
 # 14. Shared utilities (git, hooks, doctor)
 include $(LARAVEL_DIRECTORY_TOOLS_MAKE_DIR)utils-shared.mk
+
+# Local targets of the project: every .make/*.mk of the project is loaded, once (js-dev-tools and laravel-dev-tools share the guard)
+ifndef ZAIRAKAI_PROJECT_MAKE_LOADED
+ZAIRAKAI_PROJECT_MAKE_LOADED := true
+include $(wildcard .make/*.mk)
+endif
