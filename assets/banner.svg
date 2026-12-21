@@ -16,13 +16,15 @@
 <path d="M322,150L412,236L322,322" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />
 </g>
 </g>
-<text x="440" y="270" font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-weight="700" font-size="67" fill="#FFFFFF">Laravel Dev Tools</text>
-<text x="444" y="340" font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="34" fill="#FFFFFF" fill-opacity=".85">The quality tools of the Laravel projects.</text>
-<rect x="120" y="490" width="118" height="52" rx="26" fill="#FFFFFF" fill-opacity=".18" stroke="#FFFFFF" stroke-opacity=".40" stroke-width="2"/><text x="179" y="525" text-anchor="middle" font-family="'DejaVu Sans', sans-serif" font-size="24" fill="#FFFFFF">Pint</text>
-<rect x="254.0" y="490" width="164" height="52" rx="26" fill="#FFFFFF" fill-opacity=".18" stroke="#FFFFFF" stroke-opacity=".40" stroke-width="2"/><text x="336" y="525" text-anchor="middle" font-family="'DejaVu Sans', sans-serif" font-size="24" fill="#FFFFFF">PHPStan</text>
-<rect x="434.0" y="490" width="149" height="52" rx="26" fill="#FFFFFF" fill-opacity=".18" stroke="#FFFFFF" stroke-opacity=".40" stroke-width="2"/><text x="508.5" y="525" text-anchor="middle" font-family="'DejaVu Sans', sans-serif" font-size="24" fill="#FFFFFF">Rector</text>
-<rect x="599.0" y="490" width="242" height="52" rx="26" fill="#FFFFFF" fill-opacity=".18" stroke="#FFFFFF" stroke-opacity=".40" stroke-width="2"/><text x="720" y="525" text-anchor="middle" font-family="'DejaVu Sans', sans-serif" font-size="24" fill="#FFFFFF">PHP Insights</text>
-<rect x="857.0" y="490" width="242" height="52" rx="26" fill="#FFFFFF" fill-opacity=".18" stroke="#FFFFFF" stroke-opacity=".40" stroke-width="2"/><text x="978" y="525" text-anchor="middle" font-family="'DejaVu Sans', sans-serif" font-size="24" fill="#FFFFFF">markdownlint</text>
+<text x="440" y="270" font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-weight="700" font-size="72" fill="#FFFFFF">Laravel Dev Tools</text>
+<text x="444" y="340" font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="30" fill="#FFFFFF" fill-opacity=".85">The quality toolkit of the Laravel projects: Pint,</text>
+<text x="444" y="380" font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="30" fill="#FFFFFF" fill-opacity=".85">PHPStan, Rector, PHP Insights, Git hooks and</text>
+<text x="444" y="420" font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="30" fill="#FFFFFF" fill-opacity=".85">GitLab CI templates.</text>
+<rect x="120" y="458" width="164" height="52" rx="26" fill="#FFFFFF" fill-opacity=".18" stroke="#FFFFFF" stroke-opacity=".40" stroke-width="2"/><text x="202" y="493" text-anchor="middle" font-family="'DejaVu Sans', sans-serif" font-size="24" fill="#FFFFFF">Laravel</text>
+<rect x="300" y="458" width="164" height="52" rx="26" fill="#FFFFFF" fill-opacity=".18" stroke="#FFFFFF" stroke-opacity=".40" stroke-width="2"/><text x="382" y="493" text-anchor="middle" font-family="'DejaVu Sans', sans-serif" font-size="24" fill="#FFFFFF">Quality</text>
+<rect x="480" y="458" width="164" height="52" rx="26" fill="#FFFFFF" fill-opacity=".18" stroke="#FFFFFF" stroke-opacity=".40" stroke-width="2"/><text x="562" y="493" text-anchor="middle" font-family="'DejaVu Sans', sans-serif" font-size="24" fill="#FFFFFF">PHPStan</text>
+<rect x="660" y="458" width="118" height="52" rx="26" fill="#FFFFFF" fill-opacity=".18" stroke="#FFFFFF" stroke-opacity=".40" stroke-width="2"/><text x="719" y="493" text-anchor="middle" font-family="'DejaVu Sans', sans-serif" font-size="24" fill="#FFFFFF">Pint</text>
+<rect x="794" y="458" width="149" height="52" rx="26" fill="#FFFFFF" fill-opacity=".18" stroke="#FFFFFF" stroke-opacity=".40" stroke-width="2"/><text x="868.5" y="493" text-anchor="middle" font-family="'DejaVu Sans', sans-serif" font-size="24" fill="#FFFFFF">Rector</text>
 </g>
 <rect x="2" y="2" width="1276" height="636" rx="30" fill="none" stroke="#94A3B8" stroke-opacity=".55" stroke-width="4"/>
 </svg>
