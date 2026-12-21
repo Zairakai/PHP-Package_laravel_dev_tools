@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "be76bbd76b73fccdb43c395bc5a53fea",
+    "content-hash": "3d7cca3f00244b3f4a1804f40e9e9316",
     "packages": [
         {
             "name": "brick/math",
@@ -5687,29 +5687,29 @@
         },
         {
             "name": "stanislas-poisson/php-dev-tools",
-            "version": "2.1.1",
+            "version": "2.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Stanislas-Poisson/php-dev-tools.git",
-                "reference": "be984b75da3dfb9d152425f95a11cb50062f733a"
+                "reference": "b0e909fe17b3aad68f6533762fb60a9324466e89"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Stanislas-Poisson/php-dev-tools/zipball/be984b75da3dfb9d152425f95a11cb50062f733a",
-                "reference": "be984b75da3dfb9d152425f95a11cb50062f733a",
+                "url": "https://api.github.com/repos/Stanislas-Poisson/php-dev-tools/zipball/b0e909fe17b3aad68f6533762fb60a9324466e89",
+                "reference": "b0e909fe17b3aad68f6533762fb60a9324466e89",
                 "shasum": ""
             },
             "require": {
-                "laravel/pint": "^1.32.3",
+                "laravel/pint": "^1.33.0",
                 "nunomaduro/phpinsights": "^2.12",
                 "php": ">=8.4",
-                "phpstan/phpstan": "^2.3.7",
-                "phpstan/phpstan-phpunit": "^2.1.5",
-                "phpstan/phpstan-strict-rules": "^2.1.2",
-                "rector/rector": "^2.9.2"
+                "phpstan/phpstan": "^2.4.0",
+                "phpstan/phpstan-phpunit": "^2.1.11",
+                "phpstan/phpstan-strict-rules": "^2.1.3",
+                "rector/rector": "^2.9.4"
             },
             "require-dev": {
-                "phpunit/phpunit": "^12.5.45"
+                "phpunit/phpunit": "^12.5.50"
             },
             "type": "library",
             "extra": {
@@ -5776,7 +5776,7 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-11-30T13:33:57+00:00"
+            "time": "2026-12-20T21:26:43+00:00"
         },
         {
             "name": "symfony/cache",
@@ -13088,16 +13088,16 @@
         },
         {
             "name": "staabm/side-effects-detector",
-            "version": "1.0.5",
+            "version": "1.0.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/staabm/side-effects-detector.git",
-                "reference": "d8334211a140ce329c13726d4a715adbddd0a163"
+                "reference": "8436dff88fffa0ad10c9cb00adc79d2ce258032f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/staabm/side-effects-detector/zipball/d8334211a140ce329c13726d4a715adbddd0a163",
-                "reference": "d8334211a140ce329c13726d4a715adbddd0a163",
+                "url": "https://api.github.com/repos/staabm/side-effects-detector/zipball/8436dff88fffa0ad10c9cb00adc79d2ce258032f",
+                "reference": "8436dff88fffa0ad10c9cb00adc79d2ce258032f",
                 "shasum": ""
             },
             "require": {
@@ -13106,11 +13106,10 @@
             },
             "require-dev": {
                 "phpstan/extension-installer": "^1.4.3",
-                "phpstan/phpstan": "^1.12.6",
+                "phpstan/phpstan": "^2",
                 "phpunit/phpunit": "^9.6.21",
-                "symfony/var-dumper": "^5.4.43",
-                "tomasvotruba/type-coverage": "1.0.0",
-                "tomasvotruba/unused-public": "1.0.0"
+                "symfony/var-dumper": "^5.4.43|| ^6.0 || ^7.0 || ^8.0",
+                "tomasvotruba/unused-public": "^2"
             },
             "type": "library",
             "autoload": {
@@ -13128,7 +13127,7 @@
             ],
             "support": {
                 "issues": "https://github.com/staabm/side-effects-detector/issues",
-                "source": "https://github.com/staabm/side-effects-detector/tree/1.0.5"
+                "source": "https://github.com/staabm/side-effects-detector/tree/1.0.6"
             },
             "funding": [
                 {
@@ -13136,7 +13135,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2024-10-20T05:08:20+00:00"
+            "time": "2026-12-21T06:49:43+00:00"
         },
         {
             "name": "symfony/polyfill-php73",
