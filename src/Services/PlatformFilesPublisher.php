@@ -93,8 +93,7 @@ final readonly class PlatformFilesPublisher
      *
      * The stub contains a minimal .gitlab-ci.yml that includes the centralized
      * pipeline template from zairakai/laravel-dev-tools. The ref: placeholder
-     * (0.0.0) is replaced with the currently installed package version by
-     * GitlabCiSynchronizer on the next composer install/update.
+     * (0.0.0) is replaced with the installed package version.
      *
      * Not included in the 'all' group - the CI file sits at the project root,
      * not in config/dev-tools/, and requires intentional opt-in.
@@ -212,21 +211,33 @@ final readonly class PlatformFilesPublisher
     }
 
     /**
-     * The name of the package: the "name" of composer.json, or an empty string.
+     * The installed version of the package, `null` when it is not a release (a branch cannot be written as a ref here).
      */
-    private function packageName(string $basePath): string
+    private function installedVersion(string $basePath): ?string
     {
-        $file     = $basePath . '/composer.json';
-        $composer = is_file($file)
-            ? json_decode((string) file_get_contents($file), true)
+        $file = $basePath . '/vendor/composer/installed.php';
+
+        if (! is_file($file)) {
+            return null;
+        }
+
+        $installed = include $file;
+        $versions  = is_array($installed)
+            ? ($installed['versions'] ?? null)
             : null;
-        $name     = is_array($composer)
-            ? ($composer['name'] ?? '')
+        $package   = is_array($versions)
+            ? ($versions['zairakai/laravel-dev-tools'] ?? null)
+            : null;
+        $pretty    = is_array($package)
+            ? ($package['pretty_version'] ?? null)
+            : null;
+        $version   = is_string($pretty)
+            ? ltrim($pretty, 'v')
             : '';
 
-        return is_string($name)
-            ? $name
-            : '';
+        return 1 === preg_match('/^\d+\.\d+\.\d+$/', $version)
+            ? $version
+            : null;
     }
 
     /**
@@ -255,6 +266,12 @@ final readonly class PlatformFilesPublisher
                 ],
                 $content,
             );
+        }
+
+        $version = $this->installedVersion($basePath);
+
+        if (null !== $version) {
+            $content = str_replace('ref: 0.0.0', 'ref: ' . $version, $content);
         }
 
         $generated = (string) tempnam(sys_get_temp_dir(), 'gitlabci');
