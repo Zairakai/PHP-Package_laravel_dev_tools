@@ -92,7 +92,8 @@ final readonly class PlatformFilesPublisher
      * Publish the GitLab CI pipeline stub (.gitlab-ci.yml) into the project root.
      *
      * The stub contains a minimal .gitlab-ci.yml that includes the centralized
-     * pipeline template from zairakai/laravel-dev-tools. The ref: placeholder
+     * pipeline template from zairakai/laravel-dev-tools, then the jobs of the
+     * project (.gitlab/ci/project.yml, when it exists). The ref: placeholder
      * (0.0.0) is replaced with the installed package version.
      *
      * Not included in the 'all' group - the CI file sits at the project root,
@@ -241,6 +242,47 @@ final readonly class PlatformFilesPublisher
     }
 
     /**
+     * The jobs of a pipeline file: its top level keys that are not a keyword of GitLab.
+     *
+     * @return list<string>
+     */
+    private function jobs(string $content): array
+    {
+        preg_match_all('/^([^\s#\-\[{][^\n]*?):(?:[ \t]|$)/m', $content, $matches);
+
+        return array_values(array_diff($matches[1], [
+            'after_script',
+            'before_script',
+            'cache',
+            'default',
+            'image',
+            'include',
+            'services',
+            'stages',
+            'variables',
+            'workflow',
+        ]));
+    }
+
+    /**
+     * The name of the package: the "name" of composer.json, or an empty string.
+     */
+    private function packageName(string $basePath): string
+    {
+        $file     = $basePath . '/composer.json';
+        $composer = is_file($file)
+            ? json_decode((string) file_get_contents($file), true)
+            : null;
+        $name     = is_array($composer)
+            ? ($composer['name'] ?? '')
+            : '';
+
+        return is_string($name)
+            ? $name
+            : '';
+    }
+
+    /**
      * The .gitlab-ci.yml of the project: the stub, with the name of the package and the cache key of composer.json.
      */
     private function publishGitlabCiStub(string $stubFile, string $basePath, bool $force): bool
@@ -274,6 +316,12 @@ final readonly class PlatformFilesPublisher
             $content = str_replace('ref: 0.0.0', 'ref: ' . $version, $content);
         }
 
+        $target = $basePath . '/.gitlab-ci.yml';
+        // Read before the file is replaced
+        $lost = $force && is_file($target)
+            ? array_values(array_diff($this->jobs((string) file_get_contents($target)), $this->jobs($content)))
+            : [];
+
         $generated = (string) tempnam(sys_get_temp_dir(), 'gitlabci');
 
         file_put_contents($generated, $content);
@@ -287,6 +335,14 @@ final readonly class PlatformFilesPublisher
         );
 
         PlainFile::delete($generated);
+
+        if ($published && [] !== $lost) {
+            $this->output->warn(
+                'Removed from .gitlab-ci.yml: ' . implode(', ', $lost)
+                . '. Write the jobs of the project in .gitlab/ci/project.yml (the old file is in '
+                . ConfigBackup::FOLDER . '/).',
+            );
+        }
 
         return $published;
     }

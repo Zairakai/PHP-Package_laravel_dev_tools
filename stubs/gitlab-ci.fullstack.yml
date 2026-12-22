@@ -9,6 +9,11 @@ include:
   - project: 'zairakai/php-packages/laravel-dev-tools'
     ref: 0.0.0
     file: '.gitlab/ci/pipeline-laravel-fullstack.yml'
+  # The jobs of the project: this file is never published again, write them there
+  - local: '.gitlab/ci/project.yml'
+    rules:
+      - exists:
+          - '.gitlab/ci/project.yml'
 
 variables:
   CACHE_KEY: "my-app"

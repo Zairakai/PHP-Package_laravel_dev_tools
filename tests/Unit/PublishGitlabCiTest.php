@@ -12,7 +12,8 @@ use Zairakai\LaravelDevTools\Services\ConfigStubPublisher;
 use Zairakai\LaravelDevTools\Services\PlainFile;
 
 /**
- * The .gitlab-ci.yml that the package publishes: the installed version in its ref.
+ * The .gitlab-ci.yml that the package publishes: the installed version in its ref, and what becomes of the jobs of the
+ * project.
  */
 final class PublishGitlabCiTest extends TestCase
 {
@@ -51,11 +52,44 @@ final class PublishGitlabCiTest extends TestCase
     }
 
     #[Test]
+    public function it_includes_the_jobs_of_the_project_when_the_file_exists(): void
+    {
+        $this->publish(false);
+
+        self::assertStringContainsString("- local: '.gitlab/ci/project.yml'", $this->published());
+        self::assertStringContainsString('- exists:', $this->published());
+    }
+
+    #[Test]
     public function it_keeps_the_placeholder_when_nothing_is_installed(): void
     {
         $this->publish(false);
 
         self::assertStringContainsString('ref: 0.0.0', $this->published());
+    }
+
+    #[Test]
+    public function it_names_the_jobs_that_a_forced_publication_removes(): void
+    {
+        file_put_contents(
+            $this->project . '/.gitlab-ci.yml',
+            "include:\n  - local: x.yml\n\nvariables:\n  A: \"1\"\n\ntwitch:watch:\n  script: [ 'true' ]\n\n# a comment\ndeps:audit:\n  rules: []\n.hidden:\n  image: php\n",
+        );
+
+        $this->publish(true);
+
+        self::assertCount(1, $this->warnings);
+        self::assertStringContainsString('twitch:watch, deps:audit, .hidden.', $this->warnings[0]);
+        self::assertStringContainsString('.gitlab/ci/project.yml', $this->warnings[0]);
+    }
+
+    #[Test]
+    public function it_says_nothing_when_no_job_is_removed(): void
+    {
+        $this->publish(false);
+        $this->publish(true);
+
+        self::assertSame([], $this->warnings);
     }
 
     #[Test]
