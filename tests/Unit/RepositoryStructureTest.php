@@ -308,12 +308,19 @@ final class RepositoryStructureTest extends TestCase
         self::assertSame([
             'php' => '8.4.1',
         ], $composer['config']['platform']);
+        // Ignored for the blocking only: an update goes through, and composer audit still lists them
         self::assertSame([
-            'ignore-severity' => [
-                'low',
-                'medium',
+            'advisories' => [
+                'ignore-severity' => [
+                    'low' => [
+                        'on-audit' => false,
+                    ],
+                    'medium' => [
+                        'on-audit' => false,
+                    ],
+                ],
             ],
-        ], $composer['config']['audit']);
+        ], $composer['config']['policy']);
         self::assertIsArray($composer['support']);
         self::assertArrayHasKey('security', $composer['support']);
     }
