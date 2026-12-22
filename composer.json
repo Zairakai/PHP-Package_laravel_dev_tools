@@ -87,15 +87,21 @@
       "ergebnis/composer-normalize": true,
       "zairakai/laravel-dev-tools": true
     },
-    "audit": {
-      "ignore-severity": [
-        "low",
-        "medium"
-      ]
-    },
     "optimize-autoloader": true,
     "platform": {
       "php": "8.4.1"
+    },
+    "policy": {
+      "advisories": {
+        "ignore-severity": {
+          "low": {
+            "on-audit": false
+          },
+          "medium": {
+            "on-audit": false
+          }
+        }
+      }
     },
     "preferred-install": "dist",
     "process-timeout": 0,

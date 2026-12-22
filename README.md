@@ -217,6 +217,10 @@ variables:
   PACKAGIST_PACKAGE: "vendor/my-package"
 ```
 
+The published `.gitlab-ci.yml` holds the installed version as its `ref`. It is written again by a publication: the jobs
+of the project go in `.gitlab/ci/project.yml`, which it includes when the file exists and never overwrites. A job of the
+same name as one of the template changes it.
+
 Change `file` for the other templates:
 
 - `pipeline-php-package.yml`: security, install, validate, quality, test, publish, release, metrics.
