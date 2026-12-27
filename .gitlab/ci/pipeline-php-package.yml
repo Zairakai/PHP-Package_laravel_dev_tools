@@ -72,8 +72,9 @@ variables:
   # ── DOCKER IMAGES ─────────────────────────────────────────────────────────
   ALPINE_IMAGE: "alpine:3.18"
   DOCKERHUB_IMAGE: "zairakai/php:latest-test"
-  # The jobs of the automatic updates sign with gpg: the dev image has it since 2.3.0. An exact version, pulled from Docker Hub.
-  PHP_UPDATE_IMAGE: "zairakai/php:2.3.0-dev"
+  # The jobs of the automatic updates follow the latest dev image, as the test jobs do: an older Composer computes another
+  # content hash of the lock file. They always pull it, a local copy of the runner may be old.
+  PHP_UPDATE_IMAGE: "zairakai/php:latest-dev"
   # The tool is the one of laravel-dev-tools: in vendor/bin for a package that uses it (this project sets its own path).
   UPDATE_DEPENDENCIES_BIN: "vendor/bin/update-dependencies"
   MARKDOWNLINT_IMAGE: "zairakai/node:latest-dev"
@@ -491,7 +492,9 @@ pages:
 deps:update:
   <<: *base_job
   stage: install
-  image: ${PHP_UPDATE_IMAGE}
+  image:
+    name: ${PHP_UPDATE_IMAGE}
+    pull_policy: always
   needs: []
   script:
     - composer install --prefer-dist --no-interaction --no-progress
@@ -507,7 +510,9 @@ deps:update:
 deps:audit:
   <<: *base_job
   stage: install
-  image: ${PHP_UPDATE_IMAGE}
+  image:
+    name: ${PHP_UPDATE_IMAGE}
+    pull_policy: always
   needs: []
   script:
     - composer install --prefer-dist --no-interaction --no-progress
@@ -534,7 +539,9 @@ deps:release:
 deps:tag:
   <<: *base_job
   stage: release
-  image: ${PHP_UPDATE_IMAGE}
+  image:
+    name: ${PHP_UPDATE_IMAGE}
+    pull_policy: always
   variables:
     GIT_DEPTH: 0
   script:
